@@ -30,13 +30,14 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 # Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
-    'django_saml2_auth',
+    #'django_saml2_auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
@@ -44,7 +45,7 @@ INSTALLED_APPS = [
     'colony.apps.ColonyConfig',
     'hqadmin.apps.HqAdminConfig',
     'rest_framework',
-    'rest_framework_jwt',
+    #'rest_framework_jwt',
     'rest_hq',
     #'HiveQueenRest.apps.HiveQueenRestConfig',
 ]
@@ -60,7 +61,7 @@ SAML2_AUTH = {
 }
 '''
 
-
+'''
 REST_FRAMEWORK = {
 'DEFAULT_AUTHENTICATION_CLASSES':['rest_framework.authentication.BasicAuthentication', 
                                   'rest_framework_jwt.authentication.JSONWebTokenAuthentication'],
@@ -69,6 +70,17 @@ REST_FRAMEWORK = {
 'DEFAULT_PAGINATION_CLASS':'rest_framework.pagination.PageNumberPagination',
 'PAGE_SIZE':1
  }
+'''
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
 
 '''
 JWT_AUTH = {
@@ -113,21 +125,21 @@ WSGI_APPLICATION = 'HiveQueen.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.1/ref/settings/#databases
 
-#DATABASES = {
-#    'default': {
-#        'ENGINE': 'django.db.backends.sqlite3',
-#        'NAME': BASE_DIR / 'db.sqlite3',
-#    }
-#}
-
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'hivequeendb',
-        'USER': 'root',
-        'PASSWORD': 'V9ySWUbG8Ld3Sqc9tZqd' 
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+#DATABASES = {
+#    'default': {
+#        'ENGINE': 'django.db.backends.mysql',
+#        'NAME': 'hivequeendb',
+#        'USER': 'root',
+#        'PASSWORD': 'V9ySWUbG8Ld3Sqc9tZqd' 
+#    }
+#}
 
 
 

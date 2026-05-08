@@ -14,12 +14,13 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
-from django.conf.urls import url
+#from django.urls import path, include, re_path
+#from django.conf.urls import url
+from django.urls import path, include, re_path
 from django.views.generic import RedirectView
 
-from rest_framework_jwt.views import refresh_jwt_token
-import django_saml2_auth.views
+#from rest_framework_jwt.views import refresh_jwt_token
+#import django_saml2_auth.views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -28,12 +29,17 @@ urlpatterns = [
     #path('rest/', include('HiveQueenRest.urls')),
 ]
 
+#urlpatterns += [
+#    url(r'^jwt_refresh', refresh_jwt_token),
+#    url(r'^sso/', include('django_saml2_auth.urls')),
+#    path('hqadmin/', include('hqadmin.urls')),
+#]
+
 urlpatterns += [
-    url(r'^jwt_refresh', refresh_jwt_token),
-    url(r'^sso/', include('django_saml2_auth.urls')),
+    #re_path(r'^jwt_refresh', refresh_jwt_token),
+    #re_path(r'^sso/', include('django_saml2_auth.urls')),
     path('hqadmin/', include('hqadmin.urls')),
 ]
-
 
 urlpatterns += [
     path('colony/', include('colony.urls')),
