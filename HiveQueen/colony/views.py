@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
-from django.http import HttpResponse
+#from django.http import HttpResponse
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.views import generic
@@ -34,14 +34,14 @@ def index(request):
     return render(request, 'material-dashboard-django/index.html', context=context)
 
 #@login_required
-class ClientListView(LoginRequiredMixin, generic.ListView):
+class ClientListView(LoginRequiredMixin, PermissionRequiredMixin, generic.ListView):
     model = Client
-
+    permission_required = 'colony.view_client'
 
 #@login_required
-class ClientDetailView(LoginRequiredMixin, generic.DetailView):
+class ClientDetailView(LoginRequiredMixin,  PermissionRequiredMixin, generic.DetailView):
     model = Client
-
+    permission_required = 'colony.view_client'
 
 @login_required
 @permission_required('colony.add_client', raise_exception=True)
@@ -78,7 +78,7 @@ def add_client(request):
  
 #@login_required
 #@permission_required('colony.client.can_change_client', raise_exception=True)
-class ClientUpdate(LoginRequiredMixin, UpdateView):
+class ClientUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Client
     fields = ['name', 'domain', 'space']
     success_url = reverse_lazy('clients')
@@ -87,87 +87,95 @@ class ClientUpdate(LoginRequiredMixin, UpdateView):
     
 #@login_required
 #@permission_required('colony.client.can_delete_client', raise_exception=True)
-class ClientDelete(LoginRequiredMixin, DeleteView):
+class ClientDelete(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Client
     success_url = reverse_lazy('clients')  
-    permission_required = 'colony.change_client'
+    permission_required = 'colony.delete_client'
            
 #@login_required 
-class SpaceListView(LoginRequiredMixin, generic.ListView):
+class SpaceListView(LoginRequiredMixin, PermissionRequiredMixin, generic.ListView):
     model = Space
+    permission_required = 'colony.view_space'
 
 #@login_required
-class SpaceDetailView(LoginRequiredMixin, generic.DetailView):
+class SpaceDetailView(LoginRequiredMixin, PermissionRequiredMixin, generic.DetailView):
     model = Space 
-
+    permission_required = 'colony.view_space'
     
 #@login_required
 #@permission_required('colony.space.can_add_space', raise_exception=True)          
-class SpaceCreate(LoginRequiredMixin, CreateView):
+class SpaceCreate(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Space
     fields = ['name']
+    permission_required = 'colony.add_space'
     #initial = {'date_of_death': '11/06/2020'}
 
 
 #@login_required
 #@permission_required('colony.space.can_change_space', raise_exception=True)
-class SpaceUpdate(LoginRequiredMixin, UpdateView):
+class SpaceUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Space
     fields = ['name']
+    permission_required = 'colony.change_space'
 
 #@login_required
 #@permission_required('colony.space.can_delete_space', raise_exception=True)
-class SpaceDelete(LoginRequiredMixin, DeleteView):
+class SpaceDelete(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Space
     success_url = reverse_lazy('spaces')  
+    permission_required = 'colony.delete_space'
 
 
 #@login_required     
-class NetAddressListView(LoginRequiredMixin, generic.ListView):
+class NetAddressListView(LoginRequiredMixin, PermissionRequiredMixin, generic.DetailView):
     model = NetAddress
+    permission_required = 'colony.view_netaddress'
 
-
-@login_required
-def netaddress_list(request):
-    """View function for list netaddresses."""
-    
-    context = {
-    }
-    
-    # Render the HTML template index.html with the data in the context variable
-    return render(request, 'netaddress_list.html', context=context)
+#@login_required
+#def netaddress_list(request):
+#    """View function for list netaddresses."""
+#    
+#    context = {
+#    }
+#    
+#    # Render the HTML template index.html with the data in the context variable
+#    return render(request, 'netaddress_list.html', context=context)
     
 #@login_required 
-class NetAddressDetailView(generic.DetailView):
+class NetAddressDetailView(LoginRequiredMixin, PermissionRequiredMixin, generic.DetailView):
     model = NetAddress 
+    permission_required = 'colony.view_netaddress'
  
- 
-@login_required
-def netaddress_detail(request, pk):
-    """View function for netaddress detail.""" 
-    
-    context = {
-    }
- 
-    # Render the HTML template index.html with the data in the context variable
-    return render(request, 'colony/netaddress_detail.html', context=context)
+#@login_required
+#def netaddress_detail(request, pk):
+#    """View function for netaddress detail.""" 
+#    
+#    context = {
+#    }
+# 
+#    # Render the HTML template index.html with the data in the context variable
+#    return render(request, 'colony/netaddress_detail.html', context=context)
  
           
 #@login_required
 #@permission_required('colony.netaddress.can_add_netaddress', raise_exception=True)          
-class NetAddressCreate(LoginRequiredMixin, CreateView):
+class NetAddressCreate(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = NetAddress
     fields = ['ip_add']
+    permission_required = 'colony.add_netaddress'
     #initial = {'date_of_death': '11/06/2020'}
 
 #@login_required
 #@permission_required('colony.netaddress.can_change_netaddress', raise_exception=True)
-class NetAddressUpdate(LoginRequiredMixin, UpdateView):
+class NetAddressUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = NetAddress
     fields = ['client', 'ip_add']
+    permission_required = 'colony.change_netaddress'
 
 #@login_required
 #@permission_required('colony.netaddress.can_delete_netaddress', raise_exception=True)
-class NetAddressDelete(LoginRequiredMixin, DeleteView):
+class NetAddressDelete(LoginRequiredMixin,  PermissionRequiredMixin, DeleteView):
     model = NetAddress
     success_url = reverse_lazy('netaddresses')    
+    permission_required = 'colony.delete_netaddress'
+
