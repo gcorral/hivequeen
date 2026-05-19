@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from django.http import HttpResponse
@@ -33,17 +34,17 @@ def index(request):
     return render(request, 'material-dashboard-django/index.html', context=context)
 
 #@login_required
-class ClientListView(generic.ListView):
+class ClientListView(LoginRequiredMixin, generic.ListView):
     model = Client
 
 
 #@login_required
-class ClientDetailView(generic.DetailView):
+class ClientDetailView(LoginRequiredMixin, generic.DetailView):
     model = Client
 
 
 @login_required
-@permission_required('colony.client.can_add_client', raise_exception=True)
+@permission_required('colony.add_client', raise_exception=True)
 def add_client(request):
     client = Client()
     
@@ -77,30 +78,32 @@ def add_client(request):
  
 #@login_required
 #@permission_required('colony.client.can_change_client', raise_exception=True)
-class ClientUpdate(UpdateView):
+class ClientUpdate(LoginRequiredMixin, UpdateView):
     model = Client
     fields = ['name', 'domain', 'space']
     success_url = reverse_lazy('clients')
+    permission_required = 'colony.change_client'
     
     
 #@login_required
 #@permission_required('colony.client.can_delete_client', raise_exception=True)
-class ClientDelete(DeleteView):
+class ClientDelete(LoginRequiredMixin, DeleteView):
     model = Client
     success_url = reverse_lazy('clients')  
+    permission_required = 'colony.change_client'
            
 #@login_required 
-class SpaceListView(generic.ListView):
+class SpaceListView(LoginRequiredMixin, generic.ListView):
     model = Space
 
 #@login_required
-class SpaceDetailView(generic.DetailView):
+class SpaceDetailView(LoginRequiredMixin, generic.DetailView):
     model = Space 
 
     
 #@login_required
 #@permission_required('colony.space.can_add_space', raise_exception=True)          
-class SpaceCreate(CreateView):
+class SpaceCreate(LoginRequiredMixin, CreateView):
     model = Space
     fields = ['name']
     #initial = {'date_of_death': '11/06/2020'}
@@ -108,19 +111,19 @@ class SpaceCreate(CreateView):
 
 #@login_required
 #@permission_required('colony.space.can_change_space', raise_exception=True)
-class SpaceUpdate(UpdateView):
+class SpaceUpdate(LoginRequiredMixin, UpdateView):
     model = Space
     fields = ['name']
 
 #@login_required
 #@permission_required('colony.space.can_delete_space', raise_exception=True)
-class SpaceDelete(DeleteView):
+class SpaceDelete(LoginRequiredMixin, DeleteView):
     model = Space
     success_url = reverse_lazy('spaces')  
 
 
 #@login_required     
-class NetAddressListView(generic.ListView):
+class NetAddressListView(LoginRequiredMixin, generic.ListView):
     model = NetAddress
 
 
@@ -152,19 +155,19 @@ def netaddress_detail(request, pk):
           
 #@login_required
 #@permission_required('colony.netaddress.can_add_netaddress', raise_exception=True)          
-class NetAddressCreate(CreateView):
+class NetAddressCreate(LoginRequiredMixin, CreateView):
     model = NetAddress
     fields = ['ip_add']
     #initial = {'date_of_death': '11/06/2020'}
 
 #@login_required
 #@permission_required('colony.netaddress.can_change_netaddress', raise_exception=True)
-class NetAddressUpdate(UpdateView):
+class NetAddressUpdate(LoginRequiredMixin, UpdateView):
     model = NetAddress
     fields = ['client', 'ip_add']
 
 #@login_required
 #@permission_required('colony.netaddress.can_delete_netaddress', raise_exception=True)
-class NetAddressDelete(DeleteView):
+class NetAddressDelete(LoginRequiredMixin, DeleteView):
     model = NetAddress
     success_url = reverse_lazy('netaddresses')    
