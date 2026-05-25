@@ -28,7 +28,7 @@ SECRET_KEY = '-&!uoj+fwr@*&#+-!95k38v+6lgsr2mra+aho84wyb$i_+=#s7'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [ 'baqueta.lab.it.uc3m.es',]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 

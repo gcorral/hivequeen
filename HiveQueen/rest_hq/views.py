@@ -62,7 +62,7 @@ class ClientViewSet(viewsets.ModelViewSet):
     queryset=Client.objects.all()
     serializer_class=ClientSerializer
     #pagination_class=PageNumberPagination
-    agination_class=ClientPagination
+    pagination_class=ClientPagination
     #authentication_classes=[BasicAuthentication]
     #permission_classes=[IsAuthenticated, DjangoModelPermissions]
 

@@ -22,8 +22,29 @@ class Client(models.Model):
     name = models.CharField(max_length=200, help_text='it001')
     
     domain = models.CharField(max_length=200, help_text='lab.it.uc3m.es')
+
+    description = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name='Descripción'
+    )
+
+    inventory_number = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        verbose_name='Número de inventario',
+        help_text='Número de inventario del equipo'
+    )
     
-    space = models.ForeignKey(Space, on_delete=models.SET_NULL, null=True)
+    #space = models.ForeignKey(Space, on_delete=models.SET_NULL, null=True)
+    space = models.ForeignKey(
+        Space,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='clients'
+    )
   
     class Meta:
         ordering = ['name', 'domain']
@@ -40,8 +61,15 @@ class Client(models.Model):
 class NetAddress(models.Model):    
     """Model representing a network address of a client."""
     
-    client = models.ForeignKey(Client, on_delete=models.SET_NULL, null=True, blank=True)
-    
+    #client = models.ForeignKey(Client, on_delete=models.SET_NULL, null=True, blank=True)
+   
+    client = models.ForeignKey(
+        Client,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='addresses'
+    )
     
     #NET_TYPE_ADDR = (
     #    ('IPv4', 'IPv4'),
