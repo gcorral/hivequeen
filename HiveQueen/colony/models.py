@@ -3,7 +3,32 @@ from django.urls import reverse
 
 class Space(models.Model):
     """Model representing a spaces in  witch locate clients."""
-    name = models.CharField(max_length=200, help_text='4.1B01')
+    #name = models.CharField(max_length=200, help_text='4.1B01')
+
+    name = models.CharField(
+        max_length=200,
+        unique=True,
+        help_text='4.1B01'
+    )
+
+    description = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name='Descripción'
+    )
+
+    location = models.CharField(
+        max_length=200,
+        blank=True,
+        null=True,
+        verbose_name='Ubicación',
+        help_text='Edificio, planta, aula o laboratorio'
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='Activo'
+    )
        
     class Meta:
         ordering = ['name']
