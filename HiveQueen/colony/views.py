@@ -61,6 +61,7 @@ def add_client(request):
             client.domain = form.cleaned_data['domain']
             client.space = form.cleaned_data['space']
             client.inventory_number = form.cleaned_data['inventory_number']
+            client.registration_date = form.cleaned_data['registration_date']
             client.description = form.cleaned_data['description']
             client.save()
             
@@ -83,7 +84,7 @@ def add_client(request):
 #@permission_required('colony.client.can_change_client', raise_exception=True)
 class ClientUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Client
-    fields = ['name', 'domain', 'space', 'inventory_number', 'description']
+    fields = ['name', 'domain', 'space', 'inventory_number', 'registration_date', 'description']
     success_url = reverse_lazy('clients')
     permission_required = 'colony.change_client'
     

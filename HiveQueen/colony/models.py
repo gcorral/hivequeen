@@ -45,6 +45,13 @@ class Client(models.Model):
         blank=True,
         related_name='clients'
     )
+
+    registration_date = models.DateField(
+       null=True,
+       blank=True,
+       verbose_name='Fecha de alta',
+       help_text='Fecha de alta del equipo'
+    )
   
     class Meta:
         ordering = ['name', 'domain']

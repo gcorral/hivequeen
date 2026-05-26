@@ -27,6 +27,13 @@ class AddClientForm(forms.Form):
         help_text="Enter inventory number."
     )
 
+    registration_date = forms.DateField(
+        required=False,
+        label="Fecha de alta",
+        widget=forms.DateInput(attrs={'type': 'date'}),
+        help_text="Fecha de alta del equipo."
+    )
+
     description = forms.CharField(
         required=False,
         label="Descripción",

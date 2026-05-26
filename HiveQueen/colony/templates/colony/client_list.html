@@ -21,6 +21,7 @@
               <!-- <th class="text-center">#</th> -->
               <th>Name</th>
               <th>Domain</th>
+	      <th>Registration Date</th>
               <!--
               <th>Since</th>
               <th class="text-right">Salary</th>
@@ -35,6 +36,7 @@
               <!-- <td class="text-center">1</td> -->
               <td>{{ client.name }}</td>
               <td>{{ client.domain }}</td>
+	      <td>{{ client.registration_date|default:"-" }}</td>
               <!--
               <td>2013</td>
               <td class="text-right">&euro; 99,225</td>
