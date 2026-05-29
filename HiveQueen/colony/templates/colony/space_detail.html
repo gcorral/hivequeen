@@ -1,4 +1,4 @@
-{% extends "base_generic.html" %}
+{% extends "material-dashboard-django/layouts/base.html" %}
 
 {% block content %}
   <h1>Name: {{ space.name }}</h1>
@@ -7,18 +7,28 @@
   {% if perms.colony.can_delete_space %} 
     <a href="{% url 'space-delete' pk=space.id %}">Delete</a>  
   {% endif %}
+
   {% if perms.colony.can_update_space %} 
     <a href="{% url 'space-update' pk=space.id %}">Edit</a>  
   {% endif %}
   </p>
-  
-  <div style="margin-left:20px;margin-top:20px">
+ 
+  <p><strong>Name:</strong> {{ space.name }}</p>
+  <p><strong>Description:</strong> {{ space.description|default:"-" }}</p>
+  <p><strong>Location:</strong> {{ space.location|default:"-" }}</p>
+  <p><strong>Active:</strong> {{ space.is_active }}</p>
+
+   <div style="margin-left:20px;margin-top:20px">
     <h4>Clients:</h4>
 
-    {% for client in space.client_set.all %}
+    {% for client in space.clients.all %}
       <hr>
-      <a href="{{ client.get_absolute_url }}">{{ client.name }}.{{ client.domain }}</a>
+      <a href="{% url 'clients-detail' client.pk %}">
+        {{ client.name }}.{{ client.domain }}
+      </a>
+    {% empty %}
+      <p>No clients assigned to this space.</p>
     {% endfor %}
-  </div>
-  
+  </div> 
+
 {% endblock %}

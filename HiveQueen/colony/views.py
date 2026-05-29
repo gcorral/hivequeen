@@ -110,16 +110,14 @@ class SpaceDetailView(LoginRequiredMixin, PermissionRequiredMixin, generic.Detai
 #@permission_required('colony.space.can_add_space', raise_exception=True)          
 class SpaceCreate(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Space
-    fields = ['name']
+    fields = ['name','description', 'location', 'is_active']
     permission_required = 'colony.add_space'
-    #initial = {'date_of_death': '11/06/2020'}
-
 
 #@login_required
 #@permission_required('colony.space.can_change_space', raise_exception=True)
 class SpaceUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
     model = Space
-    fields = ['name']
+    fields = ['name','description', 'location', 'is_active']
     permission_required = 'colony.change_space'
 
 #@login_required

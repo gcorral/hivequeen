@@ -3,8 +3,8 @@
 #from rest_framework import status
 #from rest_framework import generics
 from rest_framework import viewsets
-#from rest_framework.authentication import BasicAuthentication
-#from rest_framework.permissions import IsAuthenticated, DjangoModelPermissions
+from rest_framework.authentication import BasicAuthentication, SessionAuthentication
+from rest_framework.permissions import IsAuthenticated, DjangoModelPermissions
 from rest_framework.pagination import PageNumberPagination, LimitOffsetPagination 
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -12,7 +12,6 @@ from colony.models import Client, Space, NetAddress
 from rest_hq.serializers import ClientSerializer, SpaceSerializer, NetAddressSerializer
 
 # Create your views here.
-
 
 
 '''
@@ -59,12 +58,11 @@ class ClientPagination(LimitOffsetPagination):
 
 
 class ClientViewSet(viewsets.ModelViewSet):
-    queryset=Client.objects.all()
+    queryset=Client.objects.all().order_by('name', 'domain')
     serializer_class=ClientSerializer
-    #pagination_class=PageNumberPagination
     pagination_class=ClientPagination
-    #authentication_classes=[BasicAuthentication]
-    #permission_classes=[IsAuthenticated, DjangoModelPermissions]
+    authentication_classes=[BasicAuthentication, SessionAuthentication]
+    permission_classes=[IsAuthenticated, DjangoModelPermissions]
 
 @api_view(['POST'])
 def clients_by_space(request):
@@ -87,12 +85,11 @@ class SpacePagination(LimitOffsetPagination):
 
 
 class SpaceViewSet(viewsets.ModelViewSet):
-    queryset=Space.objects.all()
+    queryset=Space.objects.all().order_by('name')
     serializer_class=SpaceSerializer
-    #pagination_class=PageNumberPagination
     pagination_class=SpacePagination
-    #authentication_classes=[BasicAuthentication]
-    #permission_classes=[IsAuthenticated, DjangoModelPermissions]
+    authentication_classes=[BasicAuthentication, SessionAuthentication]
+    permission_classes=[IsAuthenticated, DjangoModelPermissions]
 
 '''    
 class SpaceListView(generics.ListCreateAPIView):
@@ -109,12 +106,11 @@ class NetAddressPagination(LimitOffsetPagination):
  
     
 class NetAddressViewSet(viewsets.ModelViewSet):
-    queryset=NetAddress.objects.all()
+    queryset=NetAddress.objects.all().order_by('ip_add')
     serializer_class=NetAddressSerializer
-    #pagination_class=PageNumberPagination
     pagination_class=NetAddressPagination
-    #authentication_classes=[BasicAuthentication]
-    #permission_classes=[IsAuthenticated, DjangoModelPermissions]       
+    authentication_classes=[BasicAuthentication, SessionAuthentication]
+    permission_classes=[IsAuthenticated, DjangoModelPermissions]       
            
 '''    
 class NetAddressListView(generics.ListCreateAPIView):

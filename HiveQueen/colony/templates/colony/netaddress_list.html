@@ -11,8 +11,7 @@
   <ul>
     {% for addr in netaddress_list %}
       <li>
-        <a href="{{ addr.get_absolute_url }}">{{ addr.ip_add }}</a> 
-           <!-- Client: <a href="{{ addr.client }}>addr.client</a> -->
+        <a href="{% url 'netaddress-detail' addr.pk %}">{{ addr.ip_add }}</a> 
       </li>
     {% endfor %}
   </ul>

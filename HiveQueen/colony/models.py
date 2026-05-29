@@ -87,7 +87,7 @@ class Client(models.Model):
     
     def get_absolute_url(self):
         """Returns the url to access a particular client."""
-        return reverse('client-detail', args=[str(self.id)])
+        return reverse('clients-detail', args=[str(self.id)])
 
   
 class NetAddress(models.Model):    
