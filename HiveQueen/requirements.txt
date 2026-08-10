@@ -4,7 +4,7 @@ cffi==2.0.0
 charset-normalizer==3.4.7
 cryptography==43.0.3
 defusedxml==0.7.1
-Django==4.2.30
+Django==5.2.16
 django-saml2-auth-community==3.21.0
 djangorestframework==3.17.1
 djangorestframework-jwt==1.11.0
